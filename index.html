@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shriya</title>
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --text: #4a4a4a;
+            --white: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            width: 90%;
+            max-width: 500px;
+            height: 600px;
+            position: relative;
+            perspective: 1000px;
+        }
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-sizing: border-box;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .hidden {
+            transform: rotateY(180deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+        .active {
+            transform: rotateY(0deg);
+            opacity: 1;
+        }
+        h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 0 auto 25px;
+            border-radius: 2px;
+        }
+        p {
+            color: var(--text);
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: auto;
+            align-self: center;
+            transition: transform 0.2s;
+        }
+        .btn:hover { transform: scale(1.05); }
+        .letter-content {
+            overflow-y: auto;
+            font-size: 0.95rem;
+            padding-right: 10px;
+            text-align: left;
+        }
+        /* Custom Scrollbar */
+        .letter-content::-webkit-scrollbar { width: 5px; }
+        .letter-content::-webkit-scrollbar-thumb { background: var(--secondary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="slide1" class="slide active">
+            <h1>Hey Shriya</h1>
+            <div class="divider"></div>
+            <p>
+                Shriya this is an apology letter that i am behaving very wrongly for 3 days and i really regret that behaviour but see old photos is not a option man let that be...
+            </p>
+            <p style="text-align: center; font-weight: bold; color: var(--primary);">
+                See next slide for my feelings.
+            </p>
+            <button class="btn" onclick="nextSlide()">Read My Message</button>
+        </div>
+
+        <div id="slide2" class="slide hidden">
+            <h2 style="color: var(--primary); margin-top: 0;">My Real Feelings</h2>
+            <div class="letter-content">
+                <p><strong>Shriya, this is a real apologize letter by me your Neel.</strong></p>
+                <p>So aj sakali pn mi nit nhi vaglo tujyashi aj I wanted to see you the pendant and I wanted to be loved nothing else but you didn't did anything else but I really like to be loved like why shouldn't I be loved by the girl who liked me but ngl mi purna vel tujach vichar krt hoto kal ani even mi magashi te navto bolo pahje ti maji chuk ahee...</p>
+                <p>but aplya dogan chi thodi thodi chuk ahee tu mala sang mi tula Maje family problems sangto and you just say nothing man.... I just feel like you detached from me and just losed the intrest but I think after your 10 the old you might come back so i am just trying my best to hold the relationship till your 10...</p>
+                <p>I just hope ki tu nit vagshil mala kharach nhi avdla tu je reasons dile te mahnun mala khup rag ala hota but I just controlled it and i might not be there from next Monday. I will surely inform you on upcoming Sunday. It's not sure where I might go but I might go... it just depands on my parents.</p>
+                <p>I hope ki tu he sorry accept karshil ani motha man karun mala maaf karshil. mala mathiye tula fark padt nhi ki mi sodun gelo tr ky and all you even said that early so i shouldn't have said this but this is what I think and really i don't know what to do.</p>
+            </div>
+            <button class="btn" style="background: #999;" onclick="prevSlide()">Go Back</button>
+        </div>
+    </div>
+
+    <script>
+        function nextSlide() {
+            document.getElementById('slide1').classList.remove('active');
+            document.getElementById('slide1').classList.add('hidden');
+            document.getElementById('slide2').classList.remove('hidden');
+            document.getElementById('slide2').classList.add('active');
+        }
+        function prevSlide() {
+            document.getElementById('slide2').classList.remove('active');
+            document.getElementById('slide2').classList.add('hidden');
+            document.getElementById('slide1').classList.remove('hidden');
+            document.getElementById('slide1').classList.add('active');
+        }
+    </script>
+</body>
+</html>
